@@ -43,7 +43,7 @@ export default function LocationStats({stats}) {
       <Line
         type="monotone"
         dataKey="count"
-        stroke="#8884d8"
+        stroke="#D4AF37"
       />
       
     </LineChart>

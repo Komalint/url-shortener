@@ -1,0 +1,45 @@
+import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts';
+
+
+
+export default function DeviceStats({stats}) {
+
+    const deviceCount = stats.reduce((acc, item) => {
+        const key = item.device.trim().toLowerCase(); // normalize case
+        if(!acc[key]){
+            acc[key] = 0;
+        }
+        acc[key]++;
+        return acc;
+    }, {});
+
+   const result = Object.keys(deviceCount).map((device) => ({
+    device: device.charAt(0).toUpperCase() + device.slice(1), // Capitalize first letter
+    count: deviceCount[device],
+    }));
+
+    const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+
+  return (
+    <div style={{width:"100%", height:300}}>
+    <ResponsiveContainer width="100%" height="100%">
+      <PieChart width={600} height={400}>
+        <Pie 
+            data={result} 
+            dataKey="count" 
+            labelLine={false}
+            label={({device, percent}) => 
+            `${device} : ${(percent * 100).toFixed(0)}%`
+            }
+        >
+            {result.map((_, index) => (
+            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+          ))}
+        </Pie>
+        
+      </PieChart>
+    </ResponsiveContainer>
+    </div>
+  );
+}
+

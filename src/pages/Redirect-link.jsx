@@ -23,8 +23,9 @@ const RedirectLink = () => {
 
   useEffect(() => {
     if(!loading && data)
-      fnStats();
-  }, [loading]);
+      {fnStats();
+    window.location.href = data.original_url;}
+  }, [loading, data]);
 
   if (loading || loadingStats){
   return (
